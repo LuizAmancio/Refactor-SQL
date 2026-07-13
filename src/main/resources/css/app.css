@@ -1,0 +1,88 @@
+.top-bar {
+	-fx-background-color: linear-gradient(to bottom, #2d6cc3, #1c4d99);
+}
+
+.hora-label , .usuario-label {
+	-fx-text-fill: white;
+	-fx-font-size: 12px;
+	-fx-font-weight: bold;
+}
+
+.botao-caixa {
+    -fx-background-color: #005ca9;
+    -fx-background-radius: 4;
+
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+
+    -fx-font-size: 14px;
+
+    -fx-padding: 4 16 4 16;
+
+    -fx-cursor: hand;
+
+    -fx-min-width: 120px;
+}
+
+.txt {
+    -fx-background-radius: 15px;
+    -fx-border-radius: 15px;
+    -fx-padding: 5px;
+}
+
+.txt .content {
+    -fx-background-radius: 15px;
+    -fx-padding: 10px;
+}
+
+.txt .scroll-pane {
+    -fx-background-radius: 15px;
+}
+
+.txt .scroll-pane > .viewport {
+    -fx-background-radius: 15px;
+}
+
+.alert-caixa {
+    -fx-background-color: white;
+}
+
+.alert-caixa .header-panel {
+    -fx-background-color: #005ca9;
+}
+
+.alert-caixa .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.alert-caixa .content.label {
+    -fx-font-size: 13px;
+}
+
+.alert-caixa .button {
+    -fx-background-color: #005ca9;
+    -fx-background-radius: 4;
+
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+
+    -fx-cursor: hand;
+
+    -fx-padding: 6 16 6 16;
+}
+
+.alert-caixa .button:hover {
+    -fx-background-color: #004b8a;
+}
+
+.footer-bar {
+    -fx-background-color: transparent;
+}
+
+.footer-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #999999;
+    -fx-font-style: italic;
+}
