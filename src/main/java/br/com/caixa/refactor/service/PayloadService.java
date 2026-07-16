@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import br.com.caixa.refactor.model.SqlPayload;
+import br.com.caixa.refactor.util.GzipUtil;
 import br.com.caixa.refactor.util.HashUtil;
 import br.com.caixa.refactor.util.SignatureUtil;
-import br.com.caixa.refactor.util.ValidadorSqlUtil;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jsqlparser.JSQLParserException;
 
@@ -19,12 +19,22 @@ public class PayloadService implements IPayloadService {
 	private static final String PATTERN_DATETIME = "yyyy-MM-dd : HH:mm:ss"; 
 	private static final String NAME = "user.name";
 	
+	private final IValidadorSQLService validadorSQL;
+	
+	public PayloadService() {
+	    this(new ValidadorSQLService());
+	}
+
+	public PayloadService(IValidadorSQLService validador) {
+	    this.validadorSQL = validador;
+	}
+	
 	@Override
 	public SqlPayload processar(String sql) throws JSQLParserException {
 		
 		log.info("Iniciando processamento do payload");
 		
-		ValidadorSqlUtil.validarComandos(sql);
+		validadorSQL.validarComandos(sql);
 		
 		String usuario = System.getProperty(NAME);
 		String timestamp = LocalDateTime.now().format(
@@ -37,14 +47,12 @@ public class PayloadService implements IPayloadService {
 		        HashUtil.gerarMd5Base64(
 		                String.join(";", comandos)
 		        );
-		
-		String txtID = usuario + "|" + timestamp + "|" + comandosHash;
 
-		String idSecond = SignatureUtil.generate(txtID);
+		String id = SignatureUtil.generate(montarPayloadID(usuario, timestamp, comandosHash));
 		
 		List<String> comandosCriptografados =
 				comandos.stream()
-				.map(HashUtil::gerarMd5Base64) 
+				.map(GzipUtil::compactar) 
 				.collect(Collectors.toList());
 		
 		log.info("Processamento do Payload concluída");
@@ -52,7 +60,7 @@ public class PayloadService implements IPayloadService {
 		return SqlPayload
 					.builder()
 						.comandos(comandosCriptografados)
-						.id(idSecond)
+						.id(id)
 						.user(usuario)
 						.timestamp(timestamp)
 					.build();
@@ -67,5 +75,9 @@ public class PayloadService implements IPayloadService {
 		log.info("Comandos extraidos: {}", comandos);
 		return comandos;
     }
+	
+	private String montarPayloadID(String usuario, String timestamp, String comandosHash) {
+		return usuario + "|" + timestamp + "|" + comandosHash;
+	}
 
 }

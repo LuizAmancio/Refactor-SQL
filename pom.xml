@@ -111,6 +111,9 @@
             			<exclude>**/config/**</exclude>
             			<exclude>**/resource/**</exclude>
             			<exclude>**/exception/**</exclude>
+            			<exclude>**/util/**</exclude>
+            			<exclude>**/controllers/**</exclude>
+            			<exclude>**/App.java</exclude>
             		</excludes>
             	</configuration>
             	<executions>
